@@ -354,7 +354,7 @@
         "widget_ue_connectable": {}
       },
       "widgets_values": [
-        "relax便宜大概8分多4张图 需要300多秒\nfast mode 4张图大概4毛多，1分钟内\n–ow 800 这个参数可以不加，这个是参考相似度0-1000\n\nAPI注册地址（送0.2美元）：https://ai.t8star.cn/token\n令牌新建一个Default分组！\n后台查询是否失败及扣费记录：https://ai.t8star.cn/midjourney\n"
+        "relax便宜大概8分多4张图 需要300多秒\nfast mode 4张图大概4毛多，1分钟内\n–ow 800 这个参数可以不加，这个是参考相似度0-1000\n\nAPI注册地址（送0.2美元）：https://api.ablai.top/token\n令牌新建一个Default分组！\n后台查询是否失败及扣费记录：https://api.ablai.top/midjourney\n"
       ],
       "color": "#432",
       "bgcolor": "#653"

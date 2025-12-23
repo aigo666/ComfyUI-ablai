@@ -44,7 +44,7 @@ try:
 except ImportError:
     OpenAI = None
 
-baseurl = "https://ai.t8star.cn"
+baseurl = "https://api.ablai.top"
 
 def get_config():
     try:
@@ -66,7 +66,7 @@ class Comfly_api_set:
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "api_base": (["zhenzhen", "ip", "hk", "us"], {"default": "zhenzhen"}),
+                "api_base": (["阿波罗AI(推荐)", "ip", "hk", "us"], {"default": "阿波罗AI(推荐)"}),
                 "apikey": ("STRING", {"default": ""}),
             },
             "optional": {
@@ -77,15 +77,15 @@ class Comfly_api_set:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("apikey",)
     FUNCTION = "set_api_base"
-    CATEGORY = "zhenzhen"
+    CATEGORY = "阿波罗AI专属"
 
     def set_api_base(self, api_base, apikey="", custom_ip=""):
         global baseurl
         
         base_url_mapping = {
-            "zhenzhen": "https://ai.t8star.cn",
+            "阿波罗AI(推荐)": "https://api.ablai.top",
             "ip": custom_ip,
-            "hk": "https://hk-api.gptbest.vip",
+            "hk": "https://hk-api.ablai.top",
             "us": "https://api.gptbest.vip"
         }
         
@@ -478,7 +478,7 @@ class Comfly_upload(ComflyBaseNode):
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("url",)
     FUNCTION = "upload_image"
-    CATEGORY = "zhenzhen/Midjourney"
+    CATEGORY = "阿波罗AI专属/Midjourney"
 
     async def upload_image_to_midjourney(self, image):
 
@@ -656,7 +656,7 @@ class Comfly_Mj(ComflyBaseNode):
 
     FUNCTION = "process_input"
 
-    CATEGORY = "zhenzhen/Midjourney"
+    CATEGORY = "阿波罗AI专属/Midjourney"
 
     def __init__(self):
         super().__init__()
@@ -912,7 +912,7 @@ class Comfly_Mju(ComflyBaseNode):
     RETURN_TYPES = ("IMAGE", "STRING")  
     RETURN_NAMES = ("image", "taskId")  
     FUNCTION = "run"
-    CATEGORY = "zhenzhen/Midjourney"
+    CATEGORY = "阿波罗AI专属/Midjourney"
 
     def run(self, taskId, U1=False, U2=False, U3=False, U4=False, api_key=""):
         if api_key.strip():
@@ -1388,7 +1388,7 @@ class Comfly_Mjv(ComflyBaseNode):
     RETURN_TYPES = ("IMAGE",) 
     RETURN_NAMES = ("image",) 
     FUNCTION = "run"
-    CATEGORY = "zhenzhen/Midjourney"
+    CATEGORY = "阿波罗AI专属/Midjourney"
 
     def run(self, taskId, upsample_v6_2x_subtle=False, upsample_v6_2x_creative=False, costume_zoom=False, zoom=1.0, pan_left=False, pan_right=False, pan_up=False, pan_down=False, api_key=""):
         if api_key.strip():
@@ -1690,7 +1690,7 @@ class Comfly_Mj_swap_face(ComflyBaseNode):
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("image", "image_url")
     FUNCTION = "swap_face"
-    CATEGORY = "zhenzhen/Midjourney"
+    CATEGORY = "阿波罗AI专属/Midjourney"
 
     def __init__(self):
         super().__init__()
@@ -1901,7 +1901,7 @@ class Comfly_mjstyle:
 
     OUTPUT_NODE = True
 
-    CATEGORY = "zhenzhen/Midjourney"
+    CATEGORY = "阿波罗AI专属/Midjourney"
 
     def replace_repeat(self, prompt):
         prompt = prompt.replace("，", ",")
@@ -1967,7 +1967,7 @@ class Comfly_mj_video(ComflyBaseNode):
     RETURN_TYPES = (IO.VIDEO, IO.VIDEO, IO.VIDEO, IO.VIDEO, "STRING", "STRING")
     RETURN_NAMES = ("video1", "video2", "video3", "video4", "task_id", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Midjourney"
+    CATEGORY = "阿波罗AI专属/Midjourney"
 
     def __init__(self):
         super().__init__()
@@ -2251,7 +2251,7 @@ class Comfly_mj_video_extend(ComflyBaseNode):
     RETURN_TYPES = (IO.VIDEO, IO.VIDEO, IO.VIDEO, IO.VIDEO, "STRING", "STRING")
     RETURN_NAMES = ("video1", "video2", "video3", "video4", "task_id", "response")
     FUNCTION = "extend_video"
-    CATEGORY = "zhenzhen/Midjourney"
+    CATEGORY = "阿波罗AI专属/Midjourney"
 
     def __init__(self):
         super().__init__()
@@ -2464,7 +2464,7 @@ class Comfly_kling_text2video:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "task_id", "video_id", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Comfly_kling"
+    CATEGORY = "阿波罗AI专属/Kling"
 
     def __init__(self):
         super().__init__()
@@ -2661,7 +2661,7 @@ class Comfly_kling_image2video:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "task_id", "video_id", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Comfly_kling"
+    CATEGORY = "阿波罗AI专属/Kling"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -2902,7 +2902,7 @@ class Comfly_kling_multi_image2video:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "task_id", "video_id", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Comfly_kling"
+    CATEGORY = "阿波罗AI专属/Kling"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -3172,7 +3172,7 @@ class Comfly_video_extend:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING")
     RETURN_NAMES = ("video", "video_id", "response")
     FUNCTION = "extend_video"
-    CATEGORY = "zhenzhen/Comfly_kling"
+    CATEGORY = "阿波罗AI专属/Kling"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -3356,7 +3356,7 @@ class Comfly_lip_sync:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "task_id", "response")
     FUNCTION = "process_lip_sync"
-    CATEGORY = "zhenzhen/Comfly_kling"
+    CATEGORY = "阿波罗AI专属/Kling"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -3505,7 +3505,7 @@ class ComflyGeminiAPI:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("generated_images", "response", "image_url")
     FUNCTION = "process"
-    CATEGORY = "zhenzhen/Google"
+    CATEGORY = "阿波罗AI专属/Google"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -3776,7 +3776,7 @@ class Comfly_Doubao_Seedream:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("image", "response")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Doubao"
+    CATEGORY = "阿波罗AI专属/Doubao"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -3970,7 +3970,7 @@ class Comfly_Doubao_Seedream_4:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("image", "response", "image_url")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Doubao"
+    CATEGORY = "阿波罗AI专属/Doubao"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -4235,7 +4235,7 @@ class Comfly_Doubao_Seedream_4_5:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("image", "response", "image_url")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Doubao"
+    CATEGORY = "阿波罗AI专属/Doubao"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -4479,7 +4479,7 @@ class Comfly_Doubao_Seededit:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("image", "response")
     FUNCTION = "edit_image"
-    CATEGORY = "zhenzhen/Doubao"
+    CATEGORY = "阿波罗AI专属/Doubao"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -4633,7 +4633,7 @@ class ComflyJimengApi:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("generated_image", "response", "image_url")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Doubao"
+    CATEGORY = "阿波罗AI专属/Doubao"
     
     def __init__(self):
         super().__init__()
@@ -4978,7 +4978,7 @@ class ComflyJimengVideoApi:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "task_id", "response", "video_url")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Doubao"
+    CATEGORY = "阿波罗AI专属/Doubao"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -5214,7 +5214,7 @@ class ComflySeededit:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("edited_image", "response", "image_url")
     FUNCTION = "edit_image"
-    CATEGORY = "zhenzhen/Doubao"
+    CATEGORY = "阿波罗AI专属/Doubao"
     
     def __init__(self):
         super().__init__()
@@ -5457,7 +5457,7 @@ class Comfly_gpt_image_1_edit:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("edited_image", "response", "chats")
     FUNCTION = "edit_image"
-    CATEGORY = "zhenzhen/Openai"
+    CATEGORY = "阿波罗AI专属/OpenAI"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -5851,7 +5851,7 @@ class Comfly_gpt_image_1:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("generated_image", "response")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Openai"
+    CATEGORY = "阿波罗AI专属/OpenAI"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -6023,7 +6023,7 @@ class ComflyChatGPTApi:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("images", "response", "image_urls", "chats")
     FUNCTION = "process"
-    CATEGORY = "zhenzhen/Openai"
+    CATEGORY = "阿波罗AI专属/OpenAI"
     
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -6369,7 +6369,7 @@ class Comfly_sora2_openai:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "response", "video_url", "seed")
     FUNCTION = "process"
-    CATEGORY = "zhenzhen/Openai"
+    CATEGORY = "阿波罗AI专属/OpenAI"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -6441,7 +6441,7 @@ class Comfly_sora2_openai:
             pbar.update_absolute(20)
 
             response = requests.post(
-                "https://ai.t8star.cn/v1/videos",
+                "https://api.ablai.top/v1/videos",
                 headers=headers,
                 data=data,
                 files=files,
@@ -6476,7 +6476,7 @@ class Comfly_sora2_openai:
                 
                 try:
                     status_response = requests.get(
-                        f"https://ai.t8star.cn/v1/videos/{task_id}",
+                        f"https://api.ablai.top/v1/videos/{task_id}",
                         headers=self.get_headers(),
                         timeout=self.timeout
                     )
@@ -6571,7 +6571,7 @@ class Comfly_sora2:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "response")
     FUNCTION = "process"
-    CATEGORY = "zhenzhen/Openai"
+    CATEGORY = "阿波罗AI专属/OpenAI"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -6793,7 +6793,7 @@ class Comfly_sora2_chat:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "gif_url", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Openai"
+    CATEGORY = "阿波罗AI专属/OpenAI"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -7022,7 +7022,7 @@ class Comfly_sora2_character:
     RETURN_TYPES = ("STRING", "STRING", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("character_id", "username", "permalink", "profile_picture_url", "response")
     FUNCTION = "create_character"
-    CATEGORY = "zhenzhen/Openai"
+    CATEGORY = "阿波罗AI专属/OpenAI"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -7166,7 +7166,7 @@ class Comfly_Flux_Kontext:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("image", "image_url")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Flux"
+    CATEGORY = "阿波罗AI专属/Flux"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -7381,7 +7381,7 @@ class Comfly_Flux_Kontext_Edit:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("image", "image_url")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Flux"
+    CATEGORY = "阿波罗AI专属/Flux"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -7566,7 +7566,7 @@ class Comfly_Flux_Kontext_bfl:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("image", "image_url", "task_id", "response")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Flux"
+    CATEGORY = "阿波罗AI专属/Flux"
     OUTPUT_NODE = True
 
     def __init__(self):
@@ -7761,7 +7761,7 @@ class Comfly_Flux_2_Pro:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("image", "image_url", "task_id", "response")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Flux"
+    CATEGORY = "阿波罗AI专属/Flux"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -7978,7 +7978,7 @@ class Comfly_Flux_2_Flex:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("image", "image_url", "task_id", "response")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Flux"
+    CATEGORY = "阿波罗AI专属/Flux"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -8191,7 +8191,7 @@ class Comfly_Googel_Veo3:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Google"
+    CATEGORY = "阿波罗AI专属/Google"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -8389,7 +8389,7 @@ class Comfly_nano_banana:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("image", "response", "image_url")
     FUNCTION = "process"
-    CATEGORY = "zhenzhen/Google"
+    CATEGORY = "阿波罗AI专属/Google"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -8596,7 +8596,7 @@ class Comfly_nano_banana_fal:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("image", "response")
     FUNCTION = "process"
-    CATEGORY = "zhenzhen/Google"
+    CATEGORY = "阿波罗AI专属/Google"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -8762,7 +8762,7 @@ class Comfly_nano_banana_fal:
             response_url = result.get("response_url", "")
  
             if "queue.fal.run" in response_url:
-                response_url = response_url.replace("https://queue.fal.run", "https://ai.t8star.cn")
+                response_url = response_url.replace("https://queue.fal.run", "https://api.ablai.top")
 
             if not response_url:
                 response_url = f"{baseurl}/fal-ai/{model}/requests/{request_id}"
@@ -8811,7 +8811,7 @@ class Comfly_nano_banana_fal:
                 if "url" in img_data:
                     img_url = img_data["url"]
                     if "queue.fal.run" in img_url:
-                        img_url = img_url.replace("https://queue.fal.run", "https://ai.t8star.cn")
+                        img_url = img_url.replace("https://queue.fal.run", "https://api.ablai.top")
                     
                     try:
                         img_response = requests.get(img_url, timeout=self.timeout)
@@ -8872,7 +8872,7 @@ class Comfly_nano_banana2_edit:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("image", "response", "image_url")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Google"
+    CATEGORY = "阿波罗AI专属/Google"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -9088,7 +9088,7 @@ class Comfly_nano_banana_edit:
     RETURN_TYPES = ("IMAGE", "STRING")
     RETURN_NAMES = ("image", "response")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Google"
+    CATEGORY = "阿波罗AI专属/Google"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -9288,7 +9288,7 @@ class Comfly_nano_banana2_edit:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("image", "response", "image_url")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Google"
+    CATEGORY = "阿波罗AI专属/Google"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -9517,7 +9517,7 @@ class Comfly_qwen_image:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("image", "response", "image_url")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Qwen"
+    CATEGORY = "阿波罗AI专属/Qwen"
        
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -9695,7 +9695,7 @@ class Comfly_qwen_image_edit:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING")
     RETURN_NAMES = ("image", "response", "image_url")
     FUNCTION = "edit_image"
-    CATEGORY = "zhenzhen/Qwen"
+    CATEGORY = "阿波罗AI专属/Qwen"
        
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -9874,7 +9874,7 @@ class Comfly_Z_image_turbo:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("image", "image_url", "task_id", "response")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Qwen"
+    CATEGORY = "阿波罗AI专属/Qwen"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -10059,7 +10059,7 @@ class Comfly_MiniMax_video:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING")
     RETURN_NAMES = ("video", "task_id", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/MiniMax"
+    CATEGORY = "阿波罗AI专属/MiniMax"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -10291,7 +10291,7 @@ class Comfly_suno_description:
     RETURN_TYPES = ("AUDIO", "AUDIO", "STRING", "STRING", "STRING", "STRING", "STRING", "STRING", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("audio1", "audio2", "audio_url1", "audio_url2", "prompt", "task_id", "response", "clip_id1", "clip_id2", "tags", "title")
     FUNCTION = "generate_music"
-    CATEGORY = "zhenzhen/Suno"
+    CATEGORY = "阿波罗AI专属/Suno"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -10522,7 +10522,7 @@ class Comfly_suno_lyrics:
     RETURN_TYPES = ("STRING", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("lyrics", "response", "title", "tags")
     FUNCTION = "generate_lyrics"
-    CATEGORY = "zhenzhen/Suno"
+    CATEGORY = "阿波罗AI专属/Suno"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -10647,7 +10647,7 @@ class Comfly_suno_custom:
     RETURN_NAMES = ("audio1", "audio2", "audio_url1", "audio_url2", "task_id", "response",
                    "clip_id1", "clip_id2", "image_large_url1", "image_large_url2", "tags", "title")
     FUNCTION = "generate_music"
-    CATEGORY = "zhenzhen/Suno"
+    CATEGORY = "阿波罗AI专属/Suno"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -10874,7 +10874,7 @@ class Comfly_suno_upload:
     RETURN_TYPES = ("STRING", "STRING", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("clip_id", "title", "tags", "lyrics", "response")
     FUNCTION = "upload_audio"
-    CATEGORY = "zhenzhen/Suno"
+    CATEGORY = "阿波罗AI专属/Suno"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -11090,7 +11090,7 @@ class Comfly_suno_upload_extend:
     RETURN_TYPES = ("AUDIO", "AUDIO", "STRING", "STRING", "STRING", "STRING", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("audio1", "audio2", "audio_url1", "audio_url2", "task_id", "response", "clip_id1", "clip_id2", "duration")
     FUNCTION = "extend_audio"
-    CATEGORY = "zhenzhen/Suno"
+    CATEGORY = "阿波罗AI专属/Suno"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -11319,7 +11319,7 @@ class Comfly_suno_cover:
     RETURN_TYPES = ("AUDIO", "AUDIO", "STRING", "STRING", "STRING", "STRING", "STRING", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("audio1", "audio2", "audio_url1", "audio_url2", "task_id", "response", "clip_id1", "clip_id2", "image_url1", "image_url2")
     FUNCTION = "generate_cover"
-    CATEGORY = "zhenzhen/Suno"
+    CATEGORY = "阿波罗AI专属/Suno"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -11562,13 +11562,13 @@ class Comfly_suno_cover:
 
 class OpenAISoraAPIPlus:
     """
-    ComfyUI自定义节点：ai.t8star.cn Sora-2 视频生成（OpenAI兼容流式接口）
+    ComfyUI自定义节点：api.ablai.top Sora-2 视频生成（OpenAI兼容流式接口）
     - 参考 openai_chat_api_node.py 的结构与风格
-    - 通过 ai.t8star.cn 的 /chat/completions 接口，以 stream=True 获取流式增量内容
+    - 通过 api.ablai.top 的 /chat/completions 接口，以 stream=True 获取流式增量内容
     - 适配示例返回：每行均为 JSON，字段为 choices[0].delta.content
     - 超时时间：600 秒（10 分钟）
     输入参数：
-      - base_url: 默认 https://ai.t8star.cn/v1
+      - base_url: 默认 https://api.ablai.top/v1
       - model: 默认 sora_video2
       - api_key: 必填
       - system_prompt: 可选，用于设定系统指令
@@ -11585,7 +11585,7 @@ class OpenAISoraAPIPlus:
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "base_url": ("STRING", {"default": "https://ai.t8star.cn/v1", "multiline": False}),
+                "base_url": ("STRING", {"default": "https://api.ablai.top/v1", "multiline": False}),
                 "model": ("STRING", {"default": "sora_video2", "multiline": False}),
                 "api_key": ("STRING", {"default": "", "multiline": False}),
                 "user_prompt": ("STRING", {"multiline": True, "default": "请描述要生成的视频内容"}),
@@ -11601,11 +11601,11 @@ class OpenAISoraAPIPlus:
     RETURN_TYPES = ("VIDEO", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "tokens_usage")
     FUNCTION = "generate"
-    CATEGORY = "zhenzhen"
+    CATEGORY = "阿波罗AI专属"
 
     def generate(self, base_url, model, api_key, user_prompt,image=None,hd=True,duration=15,aspect_ratio="16:9"):
         """
-        调用 ai.t8star.cn 的 sora-2 模型进行视频生成（流式）。
+        调用 ABL AI 的 sora-2 模型进行视频生成（流式）。
         请求：
           POST {base_url}/chat/completions
           headers:
@@ -11815,7 +11815,7 @@ class OpenAISoraAPIPlus:
 
     def _parse_302_stream(self, resp):
         """
-        解析 ai.t8star.cn 的流式响应。
+        解析 ABL AI 的流式响应。
         示例行：
           {"choices":[{"delta":{"content":"...","role":"assistant"},"index":0}],"id":"...","model":"sora-2","object":"chat.completion.chunk"}
         策略：
@@ -12063,13 +12063,13 @@ class OpenAISoraAPIPlus:
 
 class OpenAISoraAPI:
     """
-    ComfyUI自定义节点：ai.t8star.cn Sora-2 视频生成（OpenAI兼容流式接口）
+    ComfyUI自定义节点：api.ablai.top Sora-2 视频生成（OpenAI兼容流式接口）
     - 参考 openai_chat_api_node.py 的结构与风格
-    - 通过 ai.t8star.cn 的 /chat/completions 接口，以 stream=True 获取流式增量内容
+    - 通过 api.ablai.top 的 /chat/completions 接口，以 stream=True 获取流式增量内容
     - 适配示例返回：每行均为 JSON，字段为 choices[0].delta.content
     - 超时时间：600 秒（10 分钟）
     输入参数：
-      - base_url: 默认 https://ai.t8star.cn/v1
+      - base_url: 默认 https://api.ablai.top/v1
       - model: 默认 sora_video2
       - api_key: 必填
       - system_prompt: 可选，用于设定系统指令
@@ -12086,7 +12086,7 @@ class OpenAISoraAPI:
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "base_url": ("STRING", {"default": "https://ai.t8star.cn/v1", "multiline": False}),
+                "base_url": ("STRING", {"default": "https://api.ablai.top/v1", "multiline": False}),
                 "model": ("STRING", {"default": "sora_video2", "multiline": False}),
                 "api_key": ("STRING", {"default": "", "multiline": False}),
                 "user_prompt": ("STRING", {"multiline": True, "default": "请描述要生成的视频内容"}),
@@ -12103,11 +12103,11 @@ class OpenAISoraAPI:
     RETURN_TYPES = ("VIDEO", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "tokens_usage")
     FUNCTION = "generate"
-    CATEGORY = "zhenzhen"
+    CATEGORY = "阿波罗AI专属"
 
     def generate(self, base_url, model, api_key, user_prompt, image=None):
         """
-        调用 ai.t8star.cn 的 sora-2 模型进行视频生成（流式）。
+        调用 ABL AI 的 sora-2 模型进行视频生成（流式）。
         请求：
           POST {base_url}/chat/completions
           headers:
@@ -12317,7 +12317,7 @@ class OpenAISoraAPI:
 
     def _parse_302_stream(self, resp):
         """
-        解析 ai.t8star.cn 的流式响应。
+        解析 ABL AI 的流式响应。
         示例行：
           {"choices":[{"delta":{"content":"...","role":"assistant"},"index":0}],"id":"...","model":"sora-2","object":"chat.completion.chunk"}
         策略：
@@ -12742,7 +12742,7 @@ class Comfly_vidu_img2video:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "task_id", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Vidu"
+    CATEGORY = "阿波罗AI专属/Vidu"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -12957,7 +12957,7 @@ class Comfly_vidu_text2video:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "task_id", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Vidu"
+    CATEGORY = "阿波罗AI专属/Vidu"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -13166,7 +13166,7 @@ class Comfly_vidu_ref2video:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "task_id", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Vidu"
+    CATEGORY = "阿波罗AI专属/Vidu"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -13416,7 +13416,7 @@ class Comfly_vidu_start_end2video:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "task_id", "response")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Vidu"
+    CATEGORY = "阿波罗AI专属/Vidu"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -13634,7 +13634,7 @@ class Comfly_nano_banana2_edit_S2A:
     RETURN_TYPES = ("IMAGE", "STRING", "STRING", "STRING")
     RETURN_NAMES = ("image", "image_url", "task_id", "response")
     FUNCTION = "generate_image"
-    CATEGORY = "zhenzhen/Google"
+    CATEGORY = "阿波罗AI专属/Google"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -14215,7 +14215,7 @@ class ComflyGrok3VideoApi:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "task_id", "response", "video_url")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Grok"
+    CATEGORY = "阿波罗AI专属/Grok"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -14434,7 +14434,7 @@ class ComflyGrok3VideoApi:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "task_id", "response", "video_url")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Grok"
+    CATEGORY = "阿波罗AI专属/Grok"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -14656,7 +14656,7 @@ class ComflyGrok3VideoApi:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING", "STRING")
     RETURN_NAMES = ("video", "task_id", "response", "video_url")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/Grok"
+    CATEGORY = "阿波罗AI专属/Grok"
 
     def __init__(self):
         self.api_key = get_config().get('api_key', '')
@@ -15094,7 +15094,7 @@ class Comfly_LLm_API:
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "api_baseurl": ("STRING", {"multiline": True, "default": "https://ai.t8star.cn/v1"}),
+                "api_baseurl": ("STRING", {"multiline": True, "default": "https://api.ablai.top/v1"}),
                 "api_key": ("STRING", {"default": ""}),
                 "model": ("STRING", {"default": "gemini-3-pro-preview"}),
                 "role": ("STRING", {"multiline": True, "default": "You are a helpful assistant"}),
@@ -15110,10 +15110,10 @@ class Comfly_LLm_API:
 
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("describe",)
-    FUNCTION = "Zhenzhen_run_llmapi"
-    CATEGORY = "zhenzhen/LLM"
+    FUNCTION = "ABL_run_llmapi"
+    CATEGORY = "阿波罗AI专属/LLM"
 
-    def Zhenzhen_run_llmapi(self, api_baseurl, api_key, model, role, prompt, temperature, seed, ref_image=None, video=None):
+    def ABL_run_llmapi(self, api_baseurl, api_key, model, role, prompt, temperature, seed, ref_image=None, video=None):
         if OpenAI is None:
             return ("Error: OpenAI package not installed. Please install it with 'pip install openai'",)
 
@@ -15241,7 +15241,7 @@ class Comfly_wan2_6_API:
     RETURN_TYPES = (IO.VIDEO, "STRING", "STRING")
     RETURN_NAMES = ("video", "video_url", "task_id")
     FUNCTION = "generate_video"
-    CATEGORY = "zhenzhen/wanx"
+    CATEGORY = "阿波罗AI专属/WanX"
 
     def convert_image_to_base64(self, image_tensor):
         """Convert image tensor to base64 data URL - exactly as wan.py"""
@@ -15267,7 +15267,7 @@ class Comfly_wan2_6_API:
 
             # Get original image info
             original_size = image.size
-            print(f"[Zhenzhen_WanVideo INFO] Original image size: {original_size[0]}x{original_size[1]}")
+            print(f"[ABL_WanVideo INFO] Original image size: {original_size[0]}x{original_size[1]}")
             
             # Optimize image size to reduce Base64 length
             max_dimension = 1536
@@ -15277,7 +15277,7 @@ class Comfly_wan2_6_API:
                 ratio = max_dimension / max(original_size)
                 new_size = (int(original_size[0] * ratio), int(original_size[1] * ratio))
                 image = image.resize(new_size, Image.Resampling.LANCZOS)
-                print(f"[Zhenzhen_WanVideo INFO] Resized image to: {new_size[0]}x{new_size[1]}")
+                print(f"[ABL_WanVideo INFO] Resized image to: {new_size[0]}x{new_size[1]}")
 
             # Try JPEG format with quality optimization
             formats_to_try = [
@@ -15316,29 +15316,29 @@ class Comfly_wan2_6_API:
                         
                         # Calculate base64 size in MB
                         base64_size_mb = len(image_base64) / (1024 * 1024)
-                        print(f"[Zhenzhen_WanVideo INFO] {format_name} format: {base64_size_mb:.2f}MB base64")
+                        print(f"[ABL_WanVideo INFO] {format_name} format: {base64_size_mb:.2f}MB base64")
                         
                         # If JPEG is small enough, use it
                         if format_name == 'JPEG' and base64_size_mb < 2.0:
                             break
                             
                 except Exception as format_error:
-                    print(f"[Zhenzhen_WanVideo WARNING] Failed to save as {format_name}: {format_error}")
+                    print(f"[ABL_WanVideo WARNING] Failed to save as {format_name}: {format_error}")
                     continue
             
             if best_result:
                 final_size_mb = len(best_result.split(',')[1]) / (1024 * 1024)
-                print(f"[Zhenzhen_WanVideo INFO] Final base64 size: {final_size_mb:.2f}MB")
+                print(f"[ABL_WanVideo INFO] Final base64 size: {final_size_mb:.2f}MB")
                 
                 if final_size_mb > 3.0:
-                    print(f"[Zhenzhen_WanVideo WARNING] Base64 data is large ({final_size_mb:.2f}MB), may cause API issues")
+                    print(f"[ABL_WanVideo WARNING] Base64 data is large ({final_size_mb:.2f}MB), may cause API issues")
                 
                 return best_result
             else:
                 raise Exception("Failed to encode image in any supported format")
                 
         except Exception as e:
-            print(f"[Zhenzhen_WanVideo ERROR] Image base64 conversion error: {str(e)}")
+            print(f"[ABL_WanVideo ERROR] Image base64 conversion error: {str(e)}")
             return None
 
     def generate_video(self, prompt, api_key, resolution, duration, image=None, audio_url="", prompt_extend=True, shot_type="multi", audio_enabled=True):
@@ -15367,7 +15367,7 @@ class Comfly_wan2_6_API:
                 image_url = self.convert_image_to_base64(image)
                 if not image_url:
                     raise ValueError("Failed to convert image to base64")
-                print(f"[Zhenzhen_Wan26_I2V INFO] Image converted to base64 successfully")
+                print(f"[ABL_Wan26_I2V INFO] Image converted to base64 successfully")
             
             # Prepare request body (exactly matching wan.py structure)
             request_body = {
@@ -15416,8 +15416,8 @@ class Comfly_wan2_6_API:
                         truncated = base64_part[0] + "," + base64_part[1][:50] + f"...[{len(base64_part[1])} chars]"
                         log_body["input"]["img_url"] = truncated
             
-            print(f"[Zhenzhen_WanVideo INFO] Request body: {json.dumps(log_body, indent=2, ensure_ascii=False)}")
-            print(f"[Zhenzhen_WanVideo INFO] Sending request to: {url}")
+            print(f"[ABL_WanVideo INFO] Request body: {json.dumps(log_body, indent=2, ensure_ascii=False)}")
+            print(f"[ABL_WanVideo INFO] Sending request to: {url}")
             
             response = requests.post(url, headers=headers, json=request_body, timeout=60)
             
@@ -15425,13 +15425,13 @@ class Comfly_wan2_6_API:
                 result = response.json()
                 task_id = result.get('output', {}).get('task_id')
                 if task_id:
-                    print(f"[Zhenzhen_WanVideo INFO] Task created. Task ID: {task_id}")
+                    print(f"[ABL_WanVideo INFO] Task created. Task ID: {task_id}")
                     
                     # Poll for result
                     video_url = self.poll_task_status(task_id)
                     
                     if video_url:
-                        print(f"[Zhenzhen_WanVideo INFO] Downloading video from: {video_url}")
+                        print(f"[ABL_WanVideo INFO] Downloading video from: {video_url}")
                         video_adapter = ComflyVideoAdapter(video_url)
                         return (video_adapter, video_url, task_id)
                     else:
@@ -15439,7 +15439,7 @@ class Comfly_wan2_6_API:
                         print(error_msg)
                         return (EmptyVideoAdapter(), error_msg, task_id)
                 else:
-                    print(f"[Zhenzhen_WanVideo ERROR] No task ID: {result}")
+                    print(f"[ABL_WanVideo ERROR] No task ID: {result}")
                     return (EmptyVideoAdapter(), "No task ID in response", "")
             else:
                 # Error handling
@@ -15464,11 +15464,11 @@ class Comfly_wan2_6_API:
                 except:
                     error_message = response.text[:200] if response.text else "No details"
                 
-                print(f"[Zhenzhen_WanVideo ERROR] API error ({status_code}): {error_message}")
+                print(f"[ABL_WanVideo ERROR] API error ({status_code}): {error_message}")
                 return (EmptyVideoAdapter(), f"API error: {status_code} - {error_message}", "")
                 
         except Exception as e:
-            print(f"[Zhenzhen_WanVideo ERROR] Video generation error: {str(e)}")
+            print(f"[ABL_WanVideo ERROR] Video generation error: {str(e)}")
             return (EmptyVideoAdapter(), str(e), "")
 
     def poll_task_status(self, task_id):
@@ -15482,7 +15482,7 @@ class Comfly_wan2_6_API:
         
         while time.time() - start_time < max_poll_time:
             try:
-                print(f"[Zhenzhen_WanVideo INFO] Querying task: {query_url}")
+                print(f"[ABL_WanVideo INFO] Querying task: {query_url}")
                 response = requests.get(query_url, headers=headers, timeout=30)
                 
                 if response.status_code == 200:
@@ -15492,34 +15492,34 @@ class Comfly_wan2_6_API:
                     if task_status == 'SUCCEEDED':
                         video_url = result.get('output', {}).get('video_url')
                         if video_url:
-                            print(f"[Zhenzhen_WanVideo INFO] Video ready: {video_url}")
+                            print(f"[ABL_WanVideo INFO] Video ready: {video_url}")
                             return video_url
                         else:
-                            print(f"[Zhenzhen_WanVideo ERROR] No video URL: {result}")
+                            print(f"[ABL_WanVideo ERROR] No video URL: {result}")
                             return None
                     elif task_status == 'FAILED':
                         error_msg = result.get('output', {}).get('message', 'Unknown error')
-                        print(f"[Zhenzhen_WanVideo ERROR] Task failed: {error_msg}")
+                        print(f"[ABL_WanVideo ERROR] Task failed: {error_msg}")
                         return None
                     elif task_status in ['PENDING', 'RUNNING']:
                         elapsed = time.time() - start_time
                         remaining = max_poll_time - elapsed
-                        print(f"[Zhenzhen_WanVideo INFO] Status: {task_status} ({elapsed:.1f}s elapsed, {remaining:.1f}s remaining)")
+                        print(f"[ABL_WanVideo INFO] Status: {task_status} ({elapsed:.1f}s elapsed, {remaining:.1f}s remaining)")
                         time.sleep(poll_interval)
                         continue
                     else:
-                        print(f"[Zhenzhen_WanVideo WARNING] Unknown status: {task_status}")
+                        print(f"[ABL_WanVideo WARNING] Unknown status: {task_status}")
                         time.sleep(poll_interval)
                         continue
                 else:
-                    print(f"[Zhenzhen_WanVideo ERROR] Query failed: {response.status_code}")
+                    print(f"[ABL_WanVideo ERROR] Query failed: {response.status_code}")
                     return None
                     
             except Exception as e:
-                print(f"[Zhenzhen_WanVideo ERROR] Query error: {str(e)}")
+                print(f"[ABL_WanVideo ERROR] Query error: {str(e)}")
                 return None
         
-        print("[Zhenzhen_WanVideo ERROR] Polling timeout")
+        print("[ABL_WanVideo ERROR] Polling timeout")
         return None
 
 
@@ -15588,65 +15588,65 @@ NODE_CLASS_MAPPINGS = {
 
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "Comfly_api_set": "Zhenzhen API Settings",
+    "Comfly_api_set": "ABL API Settings",
     "OpenAI_Sora_API_Plus": "OpenAI Sora API Plus节点",
     "OpenAI_Sora_API": "OpenAI Sora API节点",
-    "Comfly_Mj": "Zhenzhen_Mj", 
-    "Comfly_mjstyle": "Zhenzhen_mjstyle",
-    "Comfly_upload": "Zhenzhen_upload",
-    "Comfly_Mju": "Zhenzhen_Mju",
-    "Comfly_Mjv": "Zhenzhen_Mjv",  
-    "Comfly_Mj_swap_face": "Zhenzhen MJ Face Swap",
-    "Comfly_kling_text2video": "Zhenzhen_kling_text2video",
-    "Comfly_kling_image2video": "Zhenzhen_kling_image2video",
-    "Comfly_kling_multi_image2video": "Zhenzhen_kling_multi_image2video",
-    "Comfly_video_extend": "Zhenzhen_video_extend",
-    "Comfly_lip_sync": "Zhenzhen_lip_sync",
-    "ComflyGeminiAPI": "Zhenzhen Gemini API",
-    "ComflySeededit": "Zhenzhen Doubao SeedEdit2.0",
-    "ComflyChatGPTApi": "Zhenzhen ChatGPT Api",
-    "Comfly_sora2_openai": "Zhenzhen_sora2_openai", 
-    "Comfly_sora2": "Zhenzhen_sora2", 
-    "Comfly_sora2_chat": "Zhenzhen_sora2_chat", 
-    "Comfly_sora2_character": "Zhenzhen Sora2 Character",  
-    "ComflyJimengApi": "Zhenzhen Jimeng API", 
-    "Comfly_gpt_image_1_edit": "Zhenzhen_gpt_image_1_edit",
-    "Comfly_gpt_image_1": "Zhenzhen_gpt_image_1", 
-    "ComflyJimengVideoApi": "Zhenzhen Jimeng Video API",
-    "Comfly_Flux_Kontext": "Zhenzhen_Flux_Kontext",
-    "Comfly_Flux_Kontext_Edit": "Zhenzhen_Flux_Kontext_Edit",
-    "Comfly_Flux_Kontext_bfl": "Zhenzhen_Flux_Kontext_bfl",
-    "Comfly_Flux_2_Pro": "Zhenzhen_Flux_2_Pro",
-    "Comfly_Flux_2_Flex": "Zhenzhen_Flux_2_Flex",
-    "Comfly_Googel_Veo3": "Zhenzhen Google Veo3",
-    "Comfly_mj_video": "Zhenzhen MJ Video",
-    "Comfly_mj_video_extend": "Zhenzhen MJ Video Extend",
-    "Comfly_qwen_image": "Zhenzhen_qwen_image",
-    "Comfly_qwen_image_edit": "Zhenzhen_qwen_image_edit",
-    "Comfly_Doubao_Seedream": "Zhenzhen Doubao Seedream3.0",
-    "Comfly_Doubao_Seedream_4": "Zhenzhen Doubao Seedream4.0",
-    "Comfly_Doubao_Seedream_4_5": "Zhenzhen Doubao Seedream4.5",
-    "Comfly_Doubao_Seededit": "Zhenzhen Doubao Seededit3.0",
-    "Comfly_MiniMax_video": "Zhenzhen MiniMax Hailuo Video",
-    "Comfly_suno_description": "Zhenzhen Suno Description",
-    "Comfly_suno_lyrics": "Zhenzhen Suno Lyrics",
-    "Comfly_suno_custom": "Zhenzhen Suno Custom",
-    "Comfly_suno_upload": "Zhenzhen Suno Upload",
-    "Comfly_suno_upload_extend": "Zhenzhen Suno Upload Extend", 
-    "Comfly_suno_cover": "Zhenzhen Suno Cover",
-    "Comfly_vidu_img2video": "Zhenzhen Vidu Image2Video",
-    "Comfly_vidu_text2video": "Zhenzhen_vidu_text2video",
-    "Comfly_vidu_ref2video": "Zhenzhen_vidu_ref2video",
-    "Comfly_vidu_start-end2video": "Zhenzhen_vidu_start-end2video",
-    "Comfly_nano_banana": "Zhenzhen_nano_banana",
-    "Comfly_nano_banana_fal": "Zhenzhen_nano_banana_fal",
-    "Comfly_nano_banana_edit": "Zhenzhen_nano_banana_edit",
-    "Comfly_nano_banana2_edit": "Zhenzhen_nano_banana2_edit",
-    "Comfly_nano_banana2_edit_S2A": "Zhenzhen_nano_banana2_edit_S2A",
-    "ComflyGrok3VideoApi": "Zhenzhen Grok3 Video",
-    "Comfly_Z_image_turbo": "Zhenzhen_Z_Image_Turbo",
-    "Comfly_LLm_API": "Zhenzhen LLM API",
-    "Comfly_wan2_6_API": "Zhenzhen WanX 2.6 Video"
+    "Comfly_Mj": "ABL_Mj", 
+    "Comfly_mjstyle": "ABL_mjstyle",
+    "Comfly_upload": "ABL_upload",
+    "Comfly_Mju": "ABL_Mju",
+    "Comfly_Mjv": "ABL_Mjv",  
+    "Comfly_Mj_swap_face": "ABL MJ Face Swap",
+    "Comfly_kling_text2video": "ABL_kling_text2video",
+    "Comfly_kling_image2video": "ABL_kling_image2video",
+    "Comfly_kling_multi_image2video": "ABL_kling_multi_image2video",
+    "Comfly_video_extend": "ABL_video_extend",
+    "Comfly_lip_sync": "ABL_lip_sync",
+    "ComflyGeminiAPI": "ABL Gemini API",
+    "ComflySeededit": "ABL Doubao SeedEdit2.0",
+    "ComflyChatGPTApi": "ABL ChatGPT Api",
+    "Comfly_sora2_openai": "ABL_sora2_openai", 
+    "Comfly_sora2": "ABL_sora2", 
+    "Comfly_sora2_chat": "ABL_sora2_chat", 
+    "Comfly_sora2_character": "ABL Sora2 Character",  
+    "ComflyJimengApi": "ABL Jimeng API", 
+    "Comfly_gpt_image_1_edit": "ABL_gpt_image_1_edit",
+    "Comfly_gpt_image_1": "ABL_gpt_image_1", 
+    "ComflyJimengVideoApi": "ABL Jimeng Video API",
+    "Comfly_Flux_Kontext": "ABL_Flux_Kontext",
+    "Comfly_Flux_Kontext_Edit": "ABL_Flux_Kontext_Edit",
+    "Comfly_Flux_Kontext_bfl": "ABL_Flux_Kontext_bfl",
+    "Comfly_Flux_2_Pro": "ABL_Flux_2_Pro",
+    "Comfly_Flux_2_Flex": "ABL_Flux_2_Flex",
+    "Comfly_Googel_Veo3": "ABL Google Veo3",
+    "Comfly_mj_video": "ABL MJ Video",
+    "Comfly_mj_video_extend": "ABL MJ Video Extend",
+    "Comfly_qwen_image": "ABL_qwen_image",
+    "Comfly_qwen_image_edit": "ABL_qwen_image_edit",
+    "Comfly_Doubao_Seedream": "ABL Doubao Seedream3.0",
+    "Comfly_Doubao_Seedream_4": "ABL Doubao Seedream4.0",
+    "Comfly_Doubao_Seedream_4_5": "ABL Doubao Seedream4.5",
+    "Comfly_Doubao_Seededit": "ABL Doubao Seededit3.0",
+    "Comfly_MiniMax_video": "ABL MiniMax Hailuo Video",
+    "Comfly_suno_description": "ABL Suno Description",
+    "Comfly_suno_lyrics": "ABL Suno Lyrics",
+    "Comfly_suno_custom": "ABL Suno Custom",
+    "Comfly_suno_upload": "ABL Suno Upload",
+    "Comfly_suno_upload_extend": "ABL Suno Upload Extend", 
+    "Comfly_suno_cover": "ABL Suno Cover",
+    "Comfly_vidu_img2video": "ABL Vidu Image2Video",
+    "Comfly_vidu_text2video": "ABL_vidu_text2video",
+    "Comfly_vidu_ref2video": "ABL_vidu_ref2video",
+    "Comfly_vidu_start-end2video": "ABL_vidu_start-end2video",
+    "Comfly_nano_banana": "ABL_nano_banana",
+    "Comfly_nano_banana_fal": "ABL_nano_banana_fal",
+    "Comfly_nano_banana_edit": "ABL_nano_banana_edit",
+    "Comfly_nano_banana2_edit": "ABL_nano_banana2_edit",
+    "Comfly_nano_banana2_edit_S2A": "ABL_nano_banana2_edit_S2A",
+    "ComflyGrok3VideoApi": "ABL Grok3 Video",
+    "Comfly_Z_image_turbo": "ABL_Z_Image_Turbo",
+    "Comfly_LLm_API": "ABL LLM API",
+    "Comfly_wan2_6_API": "ABL WanX 2.6 Video"
 }
 
 # Aliyun WanX 2.6 API Node

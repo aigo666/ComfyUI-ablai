@@ -171,7 +171,7 @@
         "widget_ue_connectable": {}
       },
       "widgets_values": [
-        "\nAPI申请地址：https://ai.t8star.cn/\n注册送0.2美元，每日签到送签\n\n注册后，点击左侧令牌，创建令牌，用Default分组，不要用跟随用户分组！！\n然后复制API到APIKEY即可\n\n如需本地使用，请安装节点：https://github.com/T8mars/Comfyui-zhenzhen\n\n即梦4.0基准价格0.1\n\n"
+        "\nAPI申请地址：https://api.ablai.top/\n注册送0.2美元，每日签到送签\n\n注册后，点击左侧令牌，创建令牌，用Default分组，不要用跟随用户分组！！\n然后复制API到APIKEY即可\n\n如需本地使用，请安装节点：https://github.com/T8mars/Comfyui-zhenzhen\n\n即梦4.0基准价格0.1\n\n"
       ],
       "color": "#432",
       "bgcolor": "#653"

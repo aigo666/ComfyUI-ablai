@@ -431,7 +431,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "API注册地址：https://ai.t8star.cn/\n注册送0.2美元\n本节点用的是官方API，LOW模式下每张图大概0.06元左右，HIGH模式就很贵了要几毛钱\n好处是非常稳定，速度快，平均30-40S出图，如果之前反代模式出问题了，又急用，可以用这个\n注意！这个令牌分组需要创建或者改成SSVIP，之前的是default，SSVIP用的是官方的API，Default用的是反代模式！节点也不一样！\n如果不会看下本期教程：https://www.bilibili.com/video/BV1QWGhznEAt/"
+        "API注册地址：https://api.ablai.top/\n注册送0.2美元\n本节点用的是官方API，LOW模式下每张图大概0.06元左右，HIGH模式就很贵了要几毛钱\n好处是非常稳定，速度快，平均30-40S出图，如果之前反代模式出问题了，又急用，可以用这个\n注意！这个令牌分组需要创建或者改成SSVIP，之前的是default，SSVIP用的是官方的API，Default用的是反代模式！节点也不一样！\n如果不会看下本期教程：https://www.bilibili.com/video/BV1QWGhznEAt/"
       ],
       "color": "#432",
       "bgcolor": "#653"

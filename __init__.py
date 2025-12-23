@@ -2,6 +2,8 @@ from .Comfly import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS, WEB_DIRECTO
 
 __all__ = ['NODE_CLASS_MAPPINGS', 'NODE_DISPLAY_NAME_MAPPINGS', 'WEB_DIRECTORY']
 
+# ABL AI - Apollo AI Custom Nodes for ComfyUI
+
 def start_ai_helper():
     import threading
     import subprocess

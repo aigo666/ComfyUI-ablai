@@ -124,7 +124,7 @@
         "Node name for S&R": "Comfly_LLm_API"
       },
       "widgets_values": [
-        "https://ai.t8star.cn/v1",
+        "https://api.ablai.top/v1",
         "",
         "gemini-3-pro-preview",
         "You are a helpful assistant",
@@ -152,7 +152,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "https://ai.t8star.cn/register?aff=cbff0534884\n注册送0.2积分，每天左边工作台可以签到领积分，平价API\n\n登录网站-右上角模型价格-搜索你要的模型名字，进行反推或者扩写，反推的节点一定要带识别标签的哦"
+        "https://api.ablai.top/register?aff=cbff0534884\n注册送0.2积分，每天左边工作台可以签到领积分，平价API\n\n登录网站-右上角模型价格-搜索你要的模型名字，进行反推或者扩写，反推的节点一定要带识别标签的哦"
       ],
       "color": "#432",
       "bgcolor": "#653"

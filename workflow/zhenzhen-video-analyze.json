@@ -127,7 +127,7 @@
         "Node name for S&R": "Comfly_LLm_API"
       },
       "widgets_values": [
-        "https://ai.t8star.cn/v1",
+        "https://api.ablai.top/v1",
         "sk-scmCw4c2sC3s313144444444444444444",
         "qwen3-vl-plus",
         "你是个视频分析助手",
@@ -193,7 +193,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "贞贞的AI工坊\nhttps://ai.t8star.cn/register?aff=cbff0534884\n注册送0.2积分，每天工作台签到领积分"
+        "贞贞的AI工坊\nhttps://api.ablai.top/register?aff=cbff0534884\n注册送0.2积分，每天工作台签到领积分"
       ],
       "color": "#432",
       "bgcolor": "#653"

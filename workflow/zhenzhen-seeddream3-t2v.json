@@ -196,7 +196,7 @@
         "widget_ue_connectable": {}
       },
       "widgets_values": [
-        "\n\nAPI申请地址：https://ai.t8star.cn/\n注册送0.2美元\n\n5秒基准价格0.6元，10秒基准价格1.2元。时间长度修改duration选项即可\n\n注册后，点击左侧令牌，创建令牌，用Default分组，不要用跟随用户分组！！\n然后复制API到APIKEY即可\n\n如需本地使用，请安装节点：https://github.com/ainewsto/Comfyui_Comfly_v2\n"
+        "\n\nAPI申请地址：https://api.ablai.top/\n注册送0.2美元\n\n5秒基准价格0.6元，10秒基准价格1.2元。时间长度修改duration选项即可\n\n注册后，点击左侧令牌，创建令牌，用Default分组，不要用跟随用户分组！！\n然后复制API到APIKEY即可\n\n如需本地使用，请安装节点：https://github.com/ainewsto/Comfyui_Comfly_v2\n"
       ],
       "color": "#432",
       "bgcolor": "#653"
